@@ -1,0 +1,310 @@
+{
+  "categories": [
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "parent_id": null
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "parent_id": "entertainment"
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "parent_id": null
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "parent_id": "education"
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "parent_id": "science"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Lifestyle",
+      "parent_id": null
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "parent_id": "lifestyle"
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery",
+      "parent_id": null
+    }
+  ],
+  "videos": [
+    {
+      "id": "demo-music-1",
+      "source": "youtube",
+      "title": "Synthetic jazz example 1",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-music-2",
+      "source": "youtube",
+      "title": "Synthetic jazz example 2",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-music-3",
+      "source": "youtube",
+      "title": "Synthetic jazz example 3",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-music-4",
+      "source": "youtube",
+      "title": "Synthetic jazz example 4",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-music-5",
+      "source": "youtube",
+      "title": "Synthetic jazz example 5",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-music-6",
+      "source": "youtube",
+      "title": "Synthetic jazz example 6",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ]
+    },
+    {
+      "id": "demo-space-1",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 1",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-space-2",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 2",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-space-3",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 3",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-space-4",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 4",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-space-5",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 5",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-space-6",
+      "source": "youtube",
+      "title": "Synthetic astronomy example 6",
+      "category_ids": [
+        "space"
+      ],
+      "topics": [
+        "astronomy"
+      ]
+    },
+    {
+      "id": "demo-cooking-1",
+      "source": "youtube",
+      "title": "Synthetic cooking example 1",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-cooking-2",
+      "source": "youtube",
+      "title": "Synthetic cooking example 2",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-cooking-3",
+      "source": "youtube",
+      "title": "Synthetic cooking example 3",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-cooking-4",
+      "source": "youtube",
+      "title": "Synthetic cooking example 4",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-cooking-5",
+      "source": "youtube",
+      "title": "Synthetic cooking example 5",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-cooking-6",
+      "source": "youtube",
+      "title": "Synthetic cooking example 6",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "cooking"
+      ]
+    },
+    {
+      "id": "demo-discovery-1",
+      "source": "youtube",
+      "title": "Synthetic crafts example 1",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    },
+    {
+      "id": "demo-discovery-2",
+      "source": "youtube",
+      "title": "Synthetic crafts example 2",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    },
+    {
+      "id": "demo-discovery-3",
+      "source": "youtube",
+      "title": "Synthetic crafts example 3",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    },
+    {
+      "id": "demo-discovery-4",
+      "source": "youtube",
+      "title": "Synthetic crafts example 4",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    },
+    {
+      "id": "demo-discovery-5",
+      "source": "youtube",
+      "title": "Synthetic crafts example 5",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    },
+    {
+      "id": "demo-discovery-6",
+      "source": "youtube",
+      "title": "Synthetic crafts example 6",
+      "category_ids": [
+        "discovery"
+      ],
+      "topics": [
+        "crafts"
+      ]
+    }
+  ]
+}
