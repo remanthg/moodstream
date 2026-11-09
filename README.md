@@ -3,8 +3,8 @@
 Local Python foundations for an explainable video recommendation engine.
 Requires Python 3.11+. No runtime dependencies, paid services, LLMs or network
 calls. This repository implements the random baseline, behaviour event tracking,
-and **Milestone 2B: Explainable User Preference Profiles**. Personalized ranking
-is not implemented.
+explainable user preference profiles, and **Milestone 3A: Explainable Personalized
+Recommendation Ranking**. The original random baseline remains available.
 
 ## Implementation plan
 
@@ -13,17 +13,18 @@ is not implemented.
 2. **Milestone 2A implemented:** simulated playback events and JSON Lines history.
    **Milestone 2B implemented:** explainable preference profiles with configurable
    signal weights and conservative smoothing.
-3. **Later:** personalized scoring, novelty and topic diversity, score components,
-   and repeatable comparisons against the random baseline using simulated events.
+3. **Milestone 3A implemented:** personalized scoring, novelty and topic diversity,
+   score explanations, caller exclusions and a reproducible synthetic comparison
+   against the random baseline. This comparison is not empirical quality validation.
 
 UI, playback, voice, authentication and YouTube API integration are deferred.
 Discovery only handles IDs and metadata; it never extracts or downloads streams.
 
 ## Future playback navigation and architecture
 
-The following are product requirements for future playback integration. They
-are not implemented by the current recommendation engine, event schema or
-profile builder.
+The following are product requirements for future playback integration. Playback
+and navigation are not implemented. The personalized selector supports caller
+exclusions; the existing event schema and profile builder do not track navigation.
 
 ### Selection and history responsibilities
 
@@ -198,10 +199,11 @@ Build JSON, inspect a readable summary, and optionally export a snapshot:
 Both commands rebuild from full history. `--session-id` optionally restricts input;
 by default all sessions belong to one local user. A missing event file is cold
 start. `profile.json` is ignored by Git; keep other export paths private and out
-of source control. No profile is consumed by the recommendation algorithm.
+of source control. Profiles can be passed explicitly to the personalized ranker;
+the random recommendation algorithm does not consume profiles.
 
 The pure `build_profile(catalog, events, config=ProfileConfig(), as_of=None)`
-returns a `UserPreferenceProfile` without changing inputs. Schema version `1`
+returns a `UserPreferenceProfile` without changing inputs. Schema version `2`
 includes topic/category affinities, raw supporting attempt counts, weighted
 signal totals, effective evidence mass, evidence strength, configuration,
 attempt-level explanations and ignored-event diagnostics. `derived_at` is the
@@ -209,6 +211,9 @@ latest deduplicated event timestamp, including ignored events, or `null` for emp
 history. A timezone-aware `as_of` can explicitly advance the reference time;
 it cannot precede the history. There is no wall-clock dependency in derivation.
 Retain the source catalog, events and configuration to reproduce a snapshot.
+Version 2 changes `Affinity.score` to raw observed affinity; version 1 used a
+smoothed affinity. Rebuild version 1 snapshots from the original history before
+using them with the current semantics. The ranker does not auto-migrate snapshots.
 
 ### Attempt and conflict policy
 
@@ -255,15 +260,27 @@ receive evidence too, without counting the attempt twice for a shared ancestor.
 For each label, let `S = sum(signal * distributed_weight * decay)` and
 `M = sum(distributed_weight * decay)`. With neutral prior `P = 10`:
 
-- Affinity is `S / (P + M)`, bounded within -1 to +1.
+- Raw observed affinity (`Affinity.score`) is `S / M` when `M > 0`, otherwise
+  zero, bounded within -1 to +1. It describes the direction and magnitude of
+  observed feedback, not confidence in that observation.
 - Evidence strength is `M / (P + M)`, an evidence indicator, **not a calibrated
   probability that the preference is correct**.
 - Evidence count is the number of informative attempts supporting that label,
   regardless of sign, before decay. Zero-valued signals do not add evidence.
 
-One explicit like has affinity/strength `3/13 = 0.2308` for a single topic;
-two likes have `6/16 = 0.375`. Conflicting evidence can yield zero affinity with
-nonzero evidence strength; inspect the attempt explanations before interpreting it.
+The effective ranking signal remains `raw_affinity * evidence_strength`.
+For `M > 0`, this is `(S/M) * M/(P+M) = S/(P+M)`: confidence dampening occurs
+exactly once. The old implementation multiplied that smoothed affinity by strength
+again, yielding `S*M/(P+M)^2`. For zero evidence, both raw affinity and strength
+are zero, so the effective signal is zero without division by zero.
+
+One explicit like has raw affinity `1`, strength `3/13 = 0.2308`, and effective
+signal `0.2308` for a single topic. Two likes still have raw affinity `1`, but
+strength and effective signal increase to `6/16 = 0.375`. A raw affinity of `1`
+from one observation does not mean high confidence. Equal likes and dislikes
+yield raw affinity and effective signal zero with nonzero evidence strength.
+Inspect the attempt explanations before interpreting contradictory evidence.
+CLI summaries label `raw_affinity`, `strength`, and `effective` separately.
 
 `ProfileConfig` exposes `explicit_weight`, `completion_weight`, `skip_weight`,
 `replay_weight`, `prior_strength` and optional `half_life_days`. All supplied
@@ -284,7 +301,10 @@ profiles are snapshots, not an irreversible learning state.
 `examples/profile_demo.py` uses fixed timestamps and the synthetic space video.
 Before events, every score/count/strength is zero. After an early skip at 10%
 and a separate attempt with an explicit like, astronomy has `S = -0.9 + 3 = 2.1`,
-`M = 4`, affinity `0.1500`, count `2`, and strength `0.2857`. It writes no files.
+`M = 4`, raw affinity `0.5250`, count `2`, strength `0.2857`, and effective signal
+`0.1500`. It writes no files. The prior controls evidence strength, not raw affinity;
+decay changes weighted totals and strength, and may change raw affinity when
+observations with different signs or magnitudes age differently.
 
 Attempt inference is approximate because events have no explicit attempt ID.
 Missing starts can merge distinct views; extra starts can split one view.
@@ -293,4 +313,148 @@ to an inferred attempt, not a permanent video-level rating. Repeated views are
 treated as separate evidence, so correlated behaviour over long histories can
 inflate strength. Equal-time ordering is deterministic but may not reflect user
 intent. Decay and smoothing are transparent heuristics, not trained models.
-No personalized ranking, YouTube integration, UI or playback is added here.
+Milestone 2B derives profiles only; Milestone 3A consumes them as described below.
+
+## Personalized ranking (Milestone 3A)
+
+Run all tests and the reproducible experiment from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe examples/ranking_experiment.py
+```
+
+The experiment uses the existing synthetic catalog and fixed timestamps/seed. It
+prints the random baseline, neutral recommendations, a rebuilt profile after six
+synthetic like/dislike sessions, a second profile with reversed interests,
+focused recommendations, and a caller exclusion. IDs, titles, categories, score
+components and reasons are printed. It writes no data and asserts that changed
+interests change the first pick while focused constraints and exclusions hold.
+Synthetic examples demonstrate mechanics, not statistically validated quality.
+It also reconstructs the old smoothed affinity from the exact same evidence
+totals, comparing old double-dampened and new single-dampened signals and rankings.
+For example, one like changes the astronomy signal from `0.053254` to `0.230769`;
+two likes change it from `0.140625` to `0.375000`. Cold start stays at zero.
+
+### Separate opt-in interface
+
+```python
+from moodstream.catalog import load_catalog
+from moodstream.events import load_events
+from moodstream.profiles import build_profile
+from moodstream.ranking import RankingWeights, recommend_personalized
+
+catalog = load_catalog("fixtures/catalog.json")
+profile = build_profile(catalog, load_events("events.jsonl"))
+focused = recommend_personalized(
+    catalog, profile, mode="focused", category_id="education", topic="astronomy",
+    seed=42, batch_size=5, exclusions={("youtube", "demo-space-1")},
+)
+surprise = recommend_personalized(
+    catalog, profile, mode="surprise", seed=42,
+    weights=RankingWeights(surprise_exploration=0.4),
+)
+```
+
+`category_id` selects a domain or any nested subcategory using the existing
+`Catalog.descendants` traversal. Focused mode requires category and/or topic;
+category descendants and trimmed, case-folded exact topic matching intersect,
+matching baseline filtering semantics. Selection is a hard constraint regardless
+of learned interests. Surprise accepts no selection filters and spans the catalog.
+The existing `recommend(...)`, its CLI, signature, seeded random sample and
+inclusion-probability scores are unchanged. No dependencies were added.
+
+### Formula and score meanings
+
+For each candidate, average `affinity.score * affinity.evidence_strength` over
+unique topics to get `T`, and over assigned categories plus their unique ancestors
+to get `C`. Missing profile labels are neutral. Both are in `[-1, 1]`. Likewise
+average evidence strengths to get `Et` and `Ec` in `[0, 1]`.
+
+With default topic/category weights `wt=0.65`, `wc=0.35`:
+
+```text
+P = (wt*T  + wc*C)  / (wt+wc)     # confidence-gated preference
+E = (wt*Et + wc*Ec) / (wt+wc)     # mean evidence strength
+N = 1 - E                        # unfamiliar-label exploration proxy
+D = max similarity to an already selected video (0 for the first pick)
+J = seeded uniform value in [0,1), drawn once per source/ID in sorted order
+Z = wp + wn + wd + wj
+final = (wp*P + wn*N - wd*D + wj*J) / Z
+```
+
+Defaults: `wp=1`, `wn=0.05` focused or `0.30` surprise, `wd=0.60`, `wj=0.001`.
+All are exposed as fields of `RankingWeights`, along with `topic` and `category`.
+Weights must be finite and non-negative; label weights and each mode's total
+must be positive. Values can be zero to disable individual contributions.
+Normalization uses configured weights, never per-pool min/max scaling, so sparse
+pools do not amplify weak interests. Final utility is bounded to `[-1,1]`.
+
+Each `PersonalizedRecommendation` contains the video, selection rank, final
+`score`, typed `ScoreExplanation`, and a readable reason. Explanations expose raw
+topic/category signals, each evidence strength, combined strength, novelty,
+normalized preference/exploration/diversity/tie-break contributions, domain load,
+and final score. The four normalized contributions sum to the final score.
+These are heuristic ranking utilities, **not inclusion probabilities, predicted
+likes or calibrated relevance probabilities**. Baseline probabilities remain
+separately labeled in the experiment.
+
+### Evidence, cold start and diversity
+
+Profile derivation is unchanged: explicit feedback overrides passive signals
+within the existing inferred attempt. Positive and negative raw affinity signs
+carry through to ranking; dislikes are soft penalties, not content bans.
+Multiplying raw affinity by evidence strength applies confidence dampening once.
+One like's topic signal is `1 * (3/13)`, approximately `0.2308`; two likes yield
+`0.3750`. Raw affinity stays at `1` for unanimous positive feedback while growing
+evidence strength increases its ranking influence. No extra prior smoothing is
+applied in the ranker. Counts, weighting, attempt aggregation and decay are unchanged.
+
+A neutral profile yields `P=0`, `E=0`, and equal novelty for every candidate.
+Initial choices therefore come from seeded tie-breaking, diversity and Surprise
+domain balance, without invented interests. A positive cold-start utility comes
+from exploration, not inferred affinity. Novelty means unfamiliar labels; it
+does not guarantee a never-watched video.
+
+Greedy selection recomputes `D` after each pick. Pairwise similarity is
+`0.5*topic_Jaccard + 0.25*assigned_category_Jaccard + 0.25*root_domain_Jaccard`.
+Taking the maximum discourages near-duplicates while allowing homogeneous focused
+pools to fill. Jaccard is shared-label count divided by union-label count.
+
+Surprise additionally defaults to balancing root domains: at each step, consider
+only candidates with the lowest mean selected count across their root domains,
+then maximize utility. A selected multi-domain video contributes `1/domain_count`
+to each root's count. Exhausted domains naturally stop participating. This
+scheduling constraint prevents a preferred domain monopolizing a batch when
+alternatives exist. It may admit a negatively scored domain; caller selection
+and exclusion rules remain stronger than this scheduling policy. Set
+`balance_surprise_domains=False` to opt out. Exploration weights control novelty
+independently of balancing; neither produces a long-term diversity guarantee.
+
+Ranks reflect greedy selection order. Scores are evaluated at that step and may
+not be globally descending, especially under domain scheduling. Exact ties fall
+back to source/ID ordering. All label reductions are sorted; catalog video,
+category and label row order does not change results with identical inputs, seed
+and runtime. Ranking uses a local random generator, leaving global RNG state alone.
+
+### Exclusions, sparse pools and limits
+
+`exclusions` accepts a set of `(source, video_id)` tuples. Bare IDs are rejected;
+excluding a YouTube ID does not exclude another source's same ID. The caller owns
+the played/queued exclusion window and repetition policy. The ranker neither
+reads playback history nor permanently excludes past viewing. Omit an identity
+only when the caller's repetition policy permits it. Results are unique by
+source/ID, and no filters or exclusions are relaxed to fill a batch. If fewer
+than `batch_size` candidates remain (default five), raise `ValueError`, matching
+the baseline's insufficient-pool behavior. A batch size must be a positive integer.
+
+Assumptions: use a validated catalog and a profile derived for that taxonomy.
+The profile's existing event join lacks source information and skips ambiguous
+IDs; this milestone does not change that policy. Label evidence may generalize
+across videos/sources, whereas exclusions always use exact source/ID identity.
+Balancing root domains can overrepresent weak or disliked domains. Shared topics,
+taxonomy depth, correlated viewing, stale profiles and user-configured extreme
+weights can affect quality. Greedy selection is not globally optimal and the
+small fixture has identical labels within each domain, limiting within-domain
+experiments. No performance or real-world quality claim is made. Playback,
+history navigation, YouTube integration and model training remain out of scope.

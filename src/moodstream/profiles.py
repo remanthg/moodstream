@@ -29,6 +29,12 @@ class ProfileConfig:
 
 @dataclass(frozen=True)
 class Affinity:
+    """Observed weighted mean (score) and separate evidence strength.
+
+    A raw score of +1 from one like does not mean high confidence. Consumers
+    apply score * evidence_strength once to obtain a smoothed effective signal.
+    """
+
     score: float = 0.0
     evidence_count: int = 0
     evidence_strength: float = 0.0
@@ -177,12 +183,12 @@ def build_profile(
         ))
 
     def affinities(totals: dict[str, list]) -> dict[str, Affinity]:
-        return {label: Affinity(signal / (config.prior_strength + mass), int(count),
+        return {label: Affinity(signal / mass if mass > 0 else 0.0, int(count),
                                 mass / (config.prior_strength + mass), signal, mass)
                 for label, (signal, mass, count) in sorted(totals.items())}
 
     return UserPreferenceProfile(
-        "1", reference.isoformat().replace("+00:00", "Z") if reference else None,
+        "2", reference.isoformat().replace("+00:00", "Z") if reference else None,
         config, affinities(topic_totals), affinities(category_totals),
         tuple(explanations), ignored, duplicates,
     )

@@ -31,7 +31,7 @@ def affinity(catalog, events, **kwargs):
 
 def test_cold_start_and_start_only(catalog):
     profile = build_profile(catalog, [])
-    assert profile.schema_version == "1"
+    assert profile.schema_version == "2"
     assert profile.derived_at is None
     for value in (*profile.topic_affinities.values(), *profile.category_affinities.values()):
         assert value.score == value.evidence_count == value.evidence_strength == 0
@@ -54,11 +54,14 @@ def test_graded_ratios_and_explicit_weight(catalog):
     early = affinity(catalog, [event("skip_pressed", position=10)])
     late = affinity(catalog, [event("skip_pressed", position=90)])
     assert early.score < late.score < 0
-    assert early.score == pytest.approx(-0.9 / 11)
+    assert early.score == pytest.approx(-0.9)
+    assert early.score * early.evidence_strength == pytest.approx(-0.9 / 11)
     full = affinity(catalog, [event("play_completed", position=100)])
     partial = affinity(catalog, [event("play_completed", position=40)])
     assert 0 < partial.score < full.score
-    assert affinity(catalog, [event("explicit_like")]).score > full.score
+    like = affinity(catalog, [event("explicit_like")])
+    assert like.score == full.score == 1
+    assert like.score * like.evidence_strength > full.score * full.evidence_strength
 
 
 def test_no_double_count_and_last_explicit_wins(catalog):
@@ -69,7 +72,9 @@ def test_no_double_count_and_last_explicit_wins(catalog):
     assert len(profile.attempts) == 1
     assert profile.attempts[0].signal_event_id == "e004"
     assert profile.topic_affinities["astronomy"].evidence_count == 1
-    assert profile.topic_affinities["astronomy"].score == pytest.approx(-3 / 13)
+    value = profile.topic_affinities["astronomy"]
+    assert value.score == -1
+    assert value.score * value.evidence_strength == pytest.approx(-3 / 13)
 
 
 def test_last_passive_wins_and_zero_duration(catalog):
@@ -140,7 +145,11 @@ def test_decay_smoothing_and_category_sharing(catalog):
     assert profile.category_affinities["space"].evidence_mass == 0.75
     assert profile.category_affinities["education"].evidence_mass == 0.75
     assert profile.attempts[0].decay_factor == 0.5
-    assert affinity(catalog, [value], config=ProfileConfig(prior_strength=100)).score < affinity(catalog, [value]).score
+    cautious = affinity(catalog, [value], config=ProfileConfig(prior_strength=100))
+    ordinary = affinity(catalog, [value])
+    assert cautious.score == ordinary.score == 1
+    assert cautious.evidence_strength < ordinary.evidence_strength
+    assert cautious.score * cautious.evidence_strength < ordinary.score * ordinary.evidence_strength
     with pytest.raises(ValueError, match="precede"):
         build_profile(catalog, [value], as_of=value.timestamp - timedelta(days=1))
     with pytest.raises(ValueError, match="timezone"):
@@ -168,4 +177,42 @@ def test_cli_build_summary_and_export(tmp_path, catalog, monkeypatch, capsys):
     assert json.loads(capsys.readouterr().out) == json.loads(output.read_text())
     args[1] = "summary"
     main()
-    assert "astronomy: affinity=+0.2308, evidence=1, strength=0.2308" in capsys.readouterr().out
+    assert "astronomy: raw_affinity=+1.0000, evidence=1, strength=0.2308, effective=+0.2308" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("kinds,signal,mass,count", [
+    ([], 0, 0, 0),
+    (["explicit_like"], 3, 3, 1),
+    (["explicit_like", "explicit_like"], 6, 6, 2),
+    (["explicit_like", "explicit_dislike"], 0, 6, 2),
+    (["explicit_like", "explicit_like", "explicit_dislike"], 3, 9, 3),
+])
+def test_raw_affinity_and_single_confidence_application(catalog, kinds, signal, mass, count):
+    events = [replace(event(kind, index=i), session_id=f"session-{i}")
+              for i, kind in enumerate(kinds)]
+    profile = build_profile(catalog, events)
+    value = profile.topic_affinities["astronomy"]
+    assert value.weighted_signal == signal
+    assert value.evidence_mass == mass
+    assert value.evidence_count == count
+    assert value.score == pytest.approx(signal / mass if mass else 0)
+    assert value.evidence_strength == pytest.approx(mass / (10 + mass))
+    assert value.score * value.evidence_strength == pytest.approx(signal / (10 + mass))
+    if signal:
+        old_ranking_signal = signal * mass / (10 + mass) ** 2
+        assert abs(value.score * value.evidence_strength) > abs(old_ranking_signal)
+    for label in (*profile.topic_affinities.values(), *profile.category_affinities.values()):
+        assert -1 <= label.score <= 1
+        assert 0 <= label.evidence_strength <= 1
+        if not label.evidence_mass:
+            assert label.score == label.evidence_strength == 0
+
+
+def test_decay_changes_strength_not_unanimous_raw_affinity(catalog):
+    value = event("explicit_like")
+    normal = affinity(catalog, [value])
+    decayed = affinity(catalog, [value], config=ProfileConfig(half_life_days=1),
+                       as_of=value.timestamp + timedelta(days=1))
+    assert normal.score == decayed.score == 1
+    assert decayed.weighted_signal == decayed.evidence_mass == 1.5
+    assert decayed.score * decayed.evidence_strength == pytest.approx(1.5 / 11.5)

@@ -15,7 +15,9 @@ def summary(profile: UserPreferenceProfile) -> str:
     for title, values in (("Topics", profile.topic_affinities), ("Categories", profile.category_affinities)):
         lines.append(title + ":")
         for label, value in values.items():
-            lines.append(f"  {label}: affinity={value.score:+.4f}, evidence={value.evidence_count}, strength={value.evidence_strength:.4f}")
+            lines.append(f"  {label}: raw_affinity={value.score:+.4f}, evidence={value.evidence_count}, "
+                         f"strength={value.evidence_strength:.4f}, "
+                         f"effective={value.score * value.evidence_strength:+.4f}")
     return "\n".join(lines)
 
 
