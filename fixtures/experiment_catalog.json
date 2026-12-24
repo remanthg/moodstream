@@ -1,0 +1,1526 @@
+{
+  "categories": [
+    {
+      "id": "entertainment",
+      "name": "Entertainment",
+      "parent_id": null
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "parent_id": "entertainment"
+    },
+    {
+      "id": "comedy",
+      "name": "Comedy",
+      "parent_id": "entertainment"
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "parent_id": "entertainment"
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "parent_id": null
+    },
+    {
+      "id": "astronomy",
+      "name": "Astronomy",
+      "parent_id": "education"
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "parent_id": "education"
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "parent_id": "education"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Lifestyle",
+      "parent_id": null
+    },
+    {
+      "id": "cooking",
+      "name": "Cooking",
+      "parent_id": "lifestyle"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "parent_id": "lifestyle"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness",
+      "parent_id": "lifestyle"
+    },
+    {
+      "id": "discovery",
+      "name": "Discovery",
+      "parent_id": null
+    },
+    {
+      "id": "nature",
+      "name": "Nature",
+      "parent_id": "discovery"
+    },
+    {
+      "id": "crafts",
+      "name": "Crafts",
+      "parent_id": "discovery"
+    },
+    {
+      "id": "ideas",
+      "name": "Ideas",
+      "parent_id": "discovery"
+    }
+  ],
+  "videos": [
+    {
+      "id": "exp-music-01",
+      "source": "fictional",
+      "title": "Jazz: Imaginary Studio Episode 1",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ],
+      "duration_seconds": 180
+    },
+    {
+      "id": "exp-music-02",
+      "source": "fictional",
+      "title": "Electronic: Imaginary Studio Episode 2",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "electronic"
+      ],
+      "duration_seconds": 253
+    },
+    {
+      "id": "exp-music-03",
+      "source": "fictional",
+      "title": "Jazz: Imaginary Studio Episode 3",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ],
+      "duration_seconds": 326
+    },
+    {
+      "id": "exp-music-04",
+      "source": "fictional",
+      "title": "Electronic: Imaginary Studio Episode 4",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "electronic"
+      ],
+      "duration_seconds": 399
+    },
+    {
+      "id": "exp-music-05",
+      "source": "fictional",
+      "title": "Jazz: Imaginary Studio Episode 5",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ],
+      "duration_seconds": 472
+    },
+    {
+      "id": "exp-music-06",
+      "source": "fictional",
+      "title": "Electronic: Imaginary Studio Episode 6",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "electronic"
+      ],
+      "duration_seconds": 545
+    },
+    {
+      "id": "exp-music-07",
+      "source": "fictional",
+      "title": "Jazz: Imaginary Studio Episode 7",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ],
+      "duration_seconds": 618
+    },
+    {
+      "id": "exp-music-08",
+      "source": "fictional",
+      "title": "Electronic: Imaginary Studio Episode 8",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "electronic"
+      ],
+      "duration_seconds": 691
+    },
+    {
+      "id": "exp-music-09",
+      "source": "fictional",
+      "title": "Jazz: Imaginary Studio Episode 9",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "jazz"
+      ],
+      "duration_seconds": 764
+    },
+    {
+      "id": "exp-music-10",
+      "source": "fictional",
+      "title": "Electronic: Imaginary Studio Episode 10",
+      "category_ids": [
+        "music"
+      ],
+      "topics": [
+        "electronic"
+      ],
+      "duration_seconds": 837
+    },
+    {
+      "id": "exp-comedy-01",
+      "source": "fictional",
+      "title": "Improv: Imaginary Studio Episode 1",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "improv"
+      ],
+      "duration_seconds": 910
+    },
+    {
+      "id": "exp-comedy-02",
+      "source": "fictional",
+      "title": "Satire: Imaginary Studio Episode 2",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "satire"
+      ],
+      "duration_seconds": 983
+    },
+    {
+      "id": "exp-comedy-03",
+      "source": "fictional",
+      "title": "Improv: Imaginary Studio Episode 3",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "improv"
+      ],
+      "duration_seconds": 1056
+    },
+    {
+      "id": "exp-comedy-04",
+      "source": "fictional",
+      "title": "Satire: Imaginary Studio Episode 4",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "satire"
+      ],
+      "duration_seconds": 1129
+    },
+    {
+      "id": "exp-comedy-05",
+      "source": "fictional",
+      "title": "Improv: Imaginary Studio Episode 5",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "improv"
+      ],
+      "duration_seconds": 1202
+    },
+    {
+      "id": "exp-comedy-06",
+      "source": "fictional",
+      "title": "Satire: Imaginary Studio Episode 6",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "satire"
+      ],
+      "duration_seconds": 1275
+    },
+    {
+      "id": "exp-comedy-07",
+      "source": "fictional",
+      "title": "Improv: Imaginary Studio Episode 7",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "improv"
+      ],
+      "duration_seconds": 1348
+    },
+    {
+      "id": "exp-comedy-08",
+      "source": "fictional",
+      "title": "Satire: Imaginary Studio Episode 8",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "satire"
+      ],
+      "duration_seconds": 1421
+    },
+    {
+      "id": "exp-comedy-09",
+      "source": "fictional",
+      "title": "Improv: Imaginary Studio Episode 9",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "improv"
+      ],
+      "duration_seconds": 1494
+    },
+    {
+      "id": "exp-comedy-10",
+      "source": "fictional",
+      "title": "Satire: Imaginary Studio Episode 10",
+      "category_ids": [
+        "comedy"
+      ],
+      "topics": [
+        "satire"
+      ],
+      "duration_seconds": 1567
+    },
+    {
+      "id": "exp-cinema-01",
+      "source": "fictional",
+      "title": "Animation: Imaginary Studio Episode 1",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "duration_seconds": 1640
+    },
+    {
+      "id": "exp-cinema-02",
+      "source": "fictional",
+      "title": "Filmcraft: Imaginary Studio Episode 2",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "filmcraft"
+      ],
+      "duration_seconds": 1713
+    },
+    {
+      "id": "exp-cinema-03",
+      "source": "fictional",
+      "title": "Animation: Imaginary Studio Episode 3",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "duration_seconds": 1786
+    },
+    {
+      "id": "exp-cinema-04",
+      "source": "fictional",
+      "title": "Filmcraft: Imaginary Studio Episode 4",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "filmcraft"
+      ],
+      "duration_seconds": 239
+    },
+    {
+      "id": "exp-cinema-05",
+      "source": "fictional",
+      "title": "Animation: Imaginary Studio Episode 5",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "duration_seconds": 312
+    },
+    {
+      "id": "exp-cinema-06",
+      "source": "fictional",
+      "title": "Filmcraft: Imaginary Studio Episode 6",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "filmcraft"
+      ],
+      "duration_seconds": 385
+    },
+    {
+      "id": "exp-cinema-07",
+      "source": "fictional",
+      "title": "Animation: Imaginary Studio Episode 7",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "duration_seconds": 458
+    },
+    {
+      "id": "exp-cinema-08",
+      "source": "fictional",
+      "title": "Filmcraft: Imaginary Studio Episode 8",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "filmcraft"
+      ],
+      "duration_seconds": 531
+    },
+    {
+      "id": "exp-cinema-09",
+      "source": "fictional",
+      "title": "Animation: Imaginary Studio Episode 9",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "animation"
+      ],
+      "duration_seconds": 604
+    },
+    {
+      "id": "exp-cinema-10",
+      "source": "fictional",
+      "title": "Filmcraft: Imaginary Studio Episode 10",
+      "category_ids": [
+        "cinema"
+      ],
+      "topics": [
+        "filmcraft"
+      ],
+      "duration_seconds": 677
+    },
+    {
+      "id": "exp-astronomy-01",
+      "source": "fictional",
+      "title": "Astronomy: Imaginary Studio Episode 1",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "astronomy"
+      ],
+      "duration_seconds": 750
+    },
+    {
+      "id": "exp-astronomy-02",
+      "source": "fictional",
+      "title": "Cosmology: Imaginary Studio Episode 2",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "cosmology"
+      ],
+      "duration_seconds": 823
+    },
+    {
+      "id": "exp-astronomy-03",
+      "source": "fictional",
+      "title": "Astronomy: Imaginary Studio Episode 3",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "astronomy"
+      ],
+      "duration_seconds": 896
+    },
+    {
+      "id": "exp-astronomy-04",
+      "source": "fictional",
+      "title": "Cosmology: Imaginary Studio Episode 4",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "cosmology"
+      ],
+      "duration_seconds": 969
+    },
+    {
+      "id": "exp-astronomy-05",
+      "source": "fictional",
+      "title": "Astronomy: Imaginary Studio Episode 5",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "astronomy"
+      ],
+      "duration_seconds": 1042
+    },
+    {
+      "id": "exp-astronomy-06",
+      "source": "fictional",
+      "title": "Cosmology: Imaginary Studio Episode 6",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "cosmology"
+      ],
+      "duration_seconds": 1115
+    },
+    {
+      "id": "exp-astronomy-07",
+      "source": "fictional",
+      "title": "Astronomy: Imaginary Studio Episode 7",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "astronomy"
+      ],
+      "duration_seconds": 1188
+    },
+    {
+      "id": "exp-astronomy-08",
+      "source": "fictional",
+      "title": "Cosmology: Imaginary Studio Episode 8",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "cosmology"
+      ],
+      "duration_seconds": 1261
+    },
+    {
+      "id": "exp-astronomy-09",
+      "source": "fictional",
+      "title": "Astronomy: Imaginary Studio Episode 9",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "astronomy"
+      ],
+      "duration_seconds": 1334
+    },
+    {
+      "id": "exp-astronomy-10",
+      "source": "fictional",
+      "title": "Cosmology: Imaginary Studio Episode 10",
+      "category_ids": [
+        "astronomy"
+      ],
+      "topics": [
+        "cosmology"
+      ],
+      "duration_seconds": 1407
+    },
+    {
+      "id": "exp-history-01",
+      "source": "fictional",
+      "title": "Ancient World: Imaginary Studio Episode 1",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "ancient-world"
+      ],
+      "duration_seconds": 1480
+    },
+    {
+      "id": "exp-history-02",
+      "source": "fictional",
+      "title": "Inventions: Imaginary Studio Episode 2",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "inventions"
+      ],
+      "duration_seconds": 1553
+    },
+    {
+      "id": "exp-history-03",
+      "source": "fictional",
+      "title": "Ancient World: Imaginary Studio Episode 3",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "ancient-world"
+      ],
+      "duration_seconds": 1626
+    },
+    {
+      "id": "exp-history-04",
+      "source": "fictional",
+      "title": "Inventions: Imaginary Studio Episode 4",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "inventions"
+      ],
+      "duration_seconds": 1699
+    },
+    {
+      "id": "exp-history-05",
+      "source": "fictional",
+      "title": "Ancient World: Imaginary Studio Episode 5",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "ancient-world"
+      ],
+      "duration_seconds": 1772
+    },
+    {
+      "id": "exp-history-06",
+      "source": "fictional",
+      "title": "Inventions: Imaginary Studio Episode 6",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "inventions"
+      ],
+      "duration_seconds": 225
+    },
+    {
+      "id": "exp-history-07",
+      "source": "fictional",
+      "title": "Ancient World: Imaginary Studio Episode 7",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "ancient-world"
+      ],
+      "duration_seconds": 298
+    },
+    {
+      "id": "exp-history-08",
+      "source": "fictional",
+      "title": "Inventions: Imaginary Studio Episode 8",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "inventions"
+      ],
+      "duration_seconds": 371
+    },
+    {
+      "id": "exp-history-09",
+      "source": "fictional",
+      "title": "Ancient World: Imaginary Studio Episode 9",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "ancient-world"
+      ],
+      "duration_seconds": 444
+    },
+    {
+      "id": "exp-history-10",
+      "source": "fictional",
+      "title": "Inventions: Imaginary Studio Episode 10",
+      "category_ids": [
+        "history"
+      ],
+      "topics": [
+        "inventions"
+      ],
+      "duration_seconds": 517
+    },
+    {
+      "id": "exp-technology-01",
+      "source": "fictional",
+      "title": "Robotics: Imaginary Studio Episode 1",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "robotics"
+      ],
+      "duration_seconds": 590
+    },
+    {
+      "id": "exp-technology-02",
+      "source": "fictional",
+      "title": "Computing: Imaginary Studio Episode 2",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "computing"
+      ],
+      "duration_seconds": 663
+    },
+    {
+      "id": "exp-technology-03",
+      "source": "fictional",
+      "title": "Robotics: Imaginary Studio Episode 3",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "robotics"
+      ],
+      "duration_seconds": 736
+    },
+    {
+      "id": "exp-technology-04",
+      "source": "fictional",
+      "title": "Computing: Imaginary Studio Episode 4",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "computing"
+      ],
+      "duration_seconds": 809
+    },
+    {
+      "id": "exp-technology-05",
+      "source": "fictional",
+      "title": "Robotics: Imaginary Studio Episode 5",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "robotics"
+      ],
+      "duration_seconds": 882
+    },
+    {
+      "id": "exp-technology-06",
+      "source": "fictional",
+      "title": "Computing: Imaginary Studio Episode 6",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "computing"
+      ],
+      "duration_seconds": 955
+    },
+    {
+      "id": "exp-technology-07",
+      "source": "fictional",
+      "title": "Robotics: Imaginary Studio Episode 7",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "robotics"
+      ],
+      "duration_seconds": 1028
+    },
+    {
+      "id": "exp-technology-08",
+      "source": "fictional",
+      "title": "Computing: Imaginary Studio Episode 8",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "computing"
+      ],
+      "duration_seconds": 1101
+    },
+    {
+      "id": "exp-technology-09",
+      "source": "fictional",
+      "title": "Robotics: Imaginary Studio Episode 9",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "robotics"
+      ],
+      "duration_seconds": 1174
+    },
+    {
+      "id": "exp-technology-10",
+      "source": "fictional",
+      "title": "Computing: Imaginary Studio Episode 10",
+      "category_ids": [
+        "technology"
+      ],
+      "topics": [
+        "computing"
+      ],
+      "duration_seconds": 1247
+    },
+    {
+      "id": "exp-cooking-01",
+      "source": "fictional",
+      "title": "Baking: Imaginary Studio Episode 1",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "baking"
+      ],
+      "duration_seconds": 1320
+    },
+    {
+      "id": "exp-cooking-02",
+      "source": "fictional",
+      "title": "Vegetarian: Imaginary Studio Episode 2",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "vegetarian"
+      ],
+      "duration_seconds": 1393
+    },
+    {
+      "id": "exp-cooking-03",
+      "source": "fictional",
+      "title": "Baking: Imaginary Studio Episode 3",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "baking"
+      ],
+      "duration_seconds": 1466
+    },
+    {
+      "id": "exp-cooking-04",
+      "source": "fictional",
+      "title": "Vegetarian: Imaginary Studio Episode 4",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "vegetarian"
+      ],
+      "duration_seconds": 1539
+    },
+    {
+      "id": "exp-cooking-05",
+      "source": "fictional",
+      "title": "Baking: Imaginary Studio Episode 5",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "baking"
+      ],
+      "duration_seconds": 1612
+    },
+    {
+      "id": "exp-cooking-06",
+      "source": "fictional",
+      "title": "Vegetarian: Imaginary Studio Episode 6",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "vegetarian"
+      ],
+      "duration_seconds": 1685
+    },
+    {
+      "id": "exp-cooking-07",
+      "source": "fictional",
+      "title": "Baking: Imaginary Studio Episode 7",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "baking"
+      ],
+      "duration_seconds": 1758
+    },
+    {
+      "id": "exp-cooking-08",
+      "source": "fictional",
+      "title": "Vegetarian: Imaginary Studio Episode 8",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "vegetarian"
+      ],
+      "duration_seconds": 211
+    },
+    {
+      "id": "exp-cooking-09",
+      "source": "fictional",
+      "title": "Baking: Imaginary Studio Episode 9",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "baking"
+      ],
+      "duration_seconds": 284
+    },
+    {
+      "id": "exp-cooking-10",
+      "source": "fictional",
+      "title": "Vegetarian: Imaginary Studio Episode 10",
+      "category_ids": [
+        "cooking"
+      ],
+      "topics": [
+        "vegetarian"
+      ],
+      "duration_seconds": 357
+    },
+    {
+      "id": "exp-travel-01",
+      "source": "fictional",
+      "title": "Mountains: Imaginary Studio Episode 1",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "mountains"
+      ],
+      "duration_seconds": 430
+    },
+    {
+      "id": "exp-travel-02",
+      "source": "fictional",
+      "title": "City Walks: Imaginary Studio Episode 2",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "city-walks"
+      ],
+      "duration_seconds": 503
+    },
+    {
+      "id": "exp-travel-03",
+      "source": "fictional",
+      "title": "Mountains: Imaginary Studio Episode 3",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "mountains"
+      ],
+      "duration_seconds": 576
+    },
+    {
+      "id": "exp-travel-04",
+      "source": "fictional",
+      "title": "City Walks: Imaginary Studio Episode 4",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "city-walks"
+      ],
+      "duration_seconds": 649
+    },
+    {
+      "id": "exp-travel-05",
+      "source": "fictional",
+      "title": "Mountains: Imaginary Studio Episode 5",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "mountains"
+      ],
+      "duration_seconds": 722
+    },
+    {
+      "id": "exp-travel-06",
+      "source": "fictional",
+      "title": "City Walks: Imaginary Studio Episode 6",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "city-walks"
+      ],
+      "duration_seconds": 795
+    },
+    {
+      "id": "exp-travel-07",
+      "source": "fictional",
+      "title": "Mountains: Imaginary Studio Episode 7",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "mountains"
+      ],
+      "duration_seconds": 868
+    },
+    {
+      "id": "exp-travel-08",
+      "source": "fictional",
+      "title": "City Walks: Imaginary Studio Episode 8",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "city-walks"
+      ],
+      "duration_seconds": 941
+    },
+    {
+      "id": "exp-travel-09",
+      "source": "fictional",
+      "title": "Mountains: Imaginary Studio Episode 9",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "mountains"
+      ],
+      "duration_seconds": 1014
+    },
+    {
+      "id": "exp-travel-10",
+      "source": "fictional",
+      "title": "City Walks: Imaginary Studio Episode 10",
+      "category_ids": [
+        "travel"
+      ],
+      "topics": [
+        "city-walks"
+      ],
+      "duration_seconds": 1087
+    },
+    {
+      "id": "exp-fitness-01",
+      "source": "fictional",
+      "title": "Stretching: Imaginary Studio Episode 1",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "stretching"
+      ],
+      "duration_seconds": 1160
+    },
+    {
+      "id": "exp-fitness-02",
+      "source": "fictional",
+      "title": "Strength: Imaginary Studio Episode 2",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "strength"
+      ],
+      "duration_seconds": 1233
+    },
+    {
+      "id": "exp-fitness-03",
+      "source": "fictional",
+      "title": "Stretching: Imaginary Studio Episode 3",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "stretching"
+      ],
+      "duration_seconds": 1306
+    },
+    {
+      "id": "exp-fitness-04",
+      "source": "fictional",
+      "title": "Strength: Imaginary Studio Episode 4",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "strength"
+      ],
+      "duration_seconds": 1379
+    },
+    {
+      "id": "exp-fitness-05",
+      "source": "fictional",
+      "title": "Stretching: Imaginary Studio Episode 5",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "stretching"
+      ],
+      "duration_seconds": 1452
+    },
+    {
+      "id": "exp-fitness-06",
+      "source": "fictional",
+      "title": "Strength: Imaginary Studio Episode 6",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "strength"
+      ],
+      "duration_seconds": 1525
+    },
+    {
+      "id": "exp-fitness-07",
+      "source": "fictional",
+      "title": "Stretching: Imaginary Studio Episode 7",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "stretching"
+      ],
+      "duration_seconds": 1598
+    },
+    {
+      "id": "exp-fitness-08",
+      "source": "fictional",
+      "title": "Strength: Imaginary Studio Episode 8",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "strength"
+      ],
+      "duration_seconds": 1671
+    },
+    {
+      "id": "exp-fitness-09",
+      "source": "fictional",
+      "title": "Stretching: Imaginary Studio Episode 9",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "stretching"
+      ],
+      "duration_seconds": 1744
+    },
+    {
+      "id": "exp-fitness-10",
+      "source": "fictional",
+      "title": "Strength: Imaginary Studio Episode 10",
+      "category_ids": [
+        "fitness"
+      ],
+      "topics": [
+        "strength"
+      ],
+      "duration_seconds": 197
+    },
+    {
+      "id": "exp-nature-01",
+      "source": "fictional",
+      "title": "Oceans: Imaginary Studio Episode 1",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "oceans"
+      ],
+      "duration_seconds": 270
+    },
+    {
+      "id": "exp-nature-02",
+      "source": "fictional",
+      "title": "Insects: Imaginary Studio Episode 2",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "insects"
+      ],
+      "duration_seconds": 343
+    },
+    {
+      "id": "exp-nature-03",
+      "source": "fictional",
+      "title": "Oceans: Imaginary Studio Episode 3",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "oceans"
+      ],
+      "duration_seconds": 416
+    },
+    {
+      "id": "exp-nature-04",
+      "source": "fictional",
+      "title": "Insects: Imaginary Studio Episode 4",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "insects"
+      ],
+      "duration_seconds": 489
+    },
+    {
+      "id": "exp-nature-05",
+      "source": "fictional",
+      "title": "Oceans: Imaginary Studio Episode 5",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "oceans"
+      ],
+      "duration_seconds": 562
+    },
+    {
+      "id": "exp-nature-06",
+      "source": "fictional",
+      "title": "Insects: Imaginary Studio Episode 6",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "insects"
+      ],
+      "duration_seconds": 635
+    },
+    {
+      "id": "exp-nature-07",
+      "source": "fictional",
+      "title": "Oceans: Imaginary Studio Episode 7",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "oceans"
+      ],
+      "duration_seconds": 708
+    },
+    {
+      "id": "exp-nature-08",
+      "source": "fictional",
+      "title": "Insects: Imaginary Studio Episode 8",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "insects"
+      ],
+      "duration_seconds": 781
+    },
+    {
+      "id": "exp-nature-09",
+      "source": "fictional",
+      "title": "Oceans: Imaginary Studio Episode 9",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "oceans"
+      ],
+      "duration_seconds": 854
+    },
+    {
+      "id": "exp-nature-10",
+      "source": "fictional",
+      "title": "Insects: Imaginary Studio Episode 10",
+      "category_ids": [
+        "nature"
+      ],
+      "topics": [
+        "insects"
+      ],
+      "duration_seconds": 927
+    },
+    {
+      "id": "exp-crafts-01",
+      "source": "fictional",
+      "title": "Pottery: Imaginary Studio Episode 1",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "pottery"
+      ],
+      "duration_seconds": 1000
+    },
+    {
+      "id": "exp-crafts-02",
+      "source": "fictional",
+      "title": "Weaving: Imaginary Studio Episode 2",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "weaving"
+      ],
+      "duration_seconds": 1073
+    },
+    {
+      "id": "exp-crafts-03",
+      "source": "fictional",
+      "title": "Pottery: Imaginary Studio Episode 3",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "pottery"
+      ],
+      "duration_seconds": 1146
+    },
+    {
+      "id": "exp-crafts-04",
+      "source": "fictional",
+      "title": "Weaving: Imaginary Studio Episode 4",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "weaving"
+      ],
+      "duration_seconds": 1219
+    },
+    {
+      "id": "exp-crafts-05",
+      "source": "fictional",
+      "title": "Pottery: Imaginary Studio Episode 5",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "pottery"
+      ],
+      "duration_seconds": 1292
+    },
+    {
+      "id": "exp-crafts-06",
+      "source": "fictional",
+      "title": "Weaving: Imaginary Studio Episode 6",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "weaving"
+      ],
+      "duration_seconds": 1365
+    },
+    {
+      "id": "exp-crafts-07",
+      "source": "fictional",
+      "title": "Pottery: Imaginary Studio Episode 7",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "pottery"
+      ],
+      "duration_seconds": 1438
+    },
+    {
+      "id": "exp-crafts-08",
+      "source": "fictional",
+      "title": "Weaving: Imaginary Studio Episode 8",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "weaving"
+      ],
+      "duration_seconds": 1511
+    },
+    {
+      "id": "exp-crafts-09",
+      "source": "fictional",
+      "title": "Pottery: Imaginary Studio Episode 9",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "pottery"
+      ],
+      "duration_seconds": 1584
+    },
+    {
+      "id": "exp-crafts-10",
+      "source": "fictional",
+      "title": "Weaving: Imaginary Studio Episode 10",
+      "category_ids": [
+        "crafts"
+      ],
+      "topics": [
+        "weaving"
+      ],
+      "duration_seconds": 1657
+    },
+    {
+      "id": "exp-ideas-01",
+      "source": "fictional",
+      "title": "Design: Imaginary Studio Episode 1",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "design"
+      ],
+      "duration_seconds": 1730
+    },
+    {
+      "id": "exp-ideas-02",
+      "source": "fictional",
+      "title": "Puzzles: Imaginary Studio Episode 2",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "puzzles"
+      ],
+      "duration_seconds": 183
+    },
+    {
+      "id": "exp-ideas-03",
+      "source": "fictional",
+      "title": "Design: Imaginary Studio Episode 3",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "design"
+      ],
+      "duration_seconds": 256
+    },
+    {
+      "id": "exp-ideas-04",
+      "source": "fictional",
+      "title": "Puzzles: Imaginary Studio Episode 4",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "puzzles"
+      ],
+      "duration_seconds": 329
+    },
+    {
+      "id": "exp-ideas-05",
+      "source": "fictional",
+      "title": "Design: Imaginary Studio Episode 5",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "design"
+      ],
+      "duration_seconds": 402
+    },
+    {
+      "id": "exp-ideas-06",
+      "source": "fictional",
+      "title": "Puzzles: Imaginary Studio Episode 6",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "puzzles"
+      ],
+      "duration_seconds": 475
+    },
+    {
+      "id": "exp-ideas-07",
+      "source": "fictional",
+      "title": "Design: Imaginary Studio Episode 7",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "design"
+      ],
+      "duration_seconds": 548
+    },
+    {
+      "id": "exp-ideas-08",
+      "source": "fictional",
+      "title": "Puzzles: Imaginary Studio Episode 8",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "puzzles"
+      ],
+      "duration_seconds": 621
+    },
+    {
+      "id": "exp-ideas-09",
+      "source": "fictional",
+      "title": "Design: Imaginary Studio Episode 9",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "design"
+      ],
+      "duration_seconds": 694
+    },
+    {
+      "id": "exp-ideas-10",
+      "source": "fictional",
+      "title": "Puzzles: Imaginary Studio Episode 10",
+      "category_ids": [
+        "ideas"
+      ],
+      "topics": [
+        "puzzles"
+      ],
+      "duration_seconds": 767
+    }
+  ]
+}

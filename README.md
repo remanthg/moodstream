@@ -16,6 +16,10 @@ Recommendation Ranking**. The original random baseline remains available.
 3. **Milestone 3A implemented:** personalized scoring, novelty and topic diversity,
    score explanations, caller exclusions and a reproducible synthetic comparison
    against the random baseline. This comparison is not empirical quality validation.
+4. **Milestone 3B implemented:** terminal experiment runner, separate expanded
+   synthetic catalog, explicit simulated feedback, persistent history, recent
+   exclusions and side-by-side ranking comparisons.
+   **Milestone 3B.1 implemented:** validated attempt transitions and explicit replay starts.
 
 UI, playback, voice, authentication and YouTube API integration are deferred.
 Discovery only handles IDs and metadata; it never extracts or downloads streams.
@@ -458,3 +462,170 @@ weights can affect quality. Greedy selection is not globally optimal and the
 small fixture has identical labels within each domain, limiting within-domain
 experiments. No performance or real-world quality claim is made. Playback,
 history navigation, YouTube integration and model training remain out of scope.
+
+## Interactive experiment runner (Milestone 3B)
+
+Start from the project root after the existing editable development install:
+
+```powershell
+.\.venv\Scripts\python.exe -m moodstream.experiment_cli --seed 42 --recent-window 10
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe examples/interactive_experiment_demo.py
+```
+
+Omitting `--seed` chooses and prints a new seed. The separate
+`fixtures/experiment_catalog.json` contains 120 fictional videos: four root
+domains, three subcategories per domain, ten videos per subcategory, and two
+topics per subcategory. Each topic has five videos. Identities use the `fictional`
+source and stable `exp-...` IDs. Durations vary from 180 seconds upward. An
+experiment-only metadata wrapper reads `duration_seconds`; the core catalog,
+Video, event, profile and ranking models/algorithms are unchanged. The original
+24-video fixture is preserved.
+
+Type `help` for all commands or `list` for category IDs and topics. Example:
+
+```text
+compare
+select topic astronomy
+recommend
+queue
+choose 1
+feedback like
+feedback complete
+release
+select topic jazz
+recommend
+choose 1
+feedback dislike
+feedback skip 10
+release
+profile
+select surprise
+compare
+select category education
+recommend
+exit
+```
+
+`select category ID [TOPIC]` supports any taxonomy depth and optional intersecting
+topic. `select topic TOPIC` focuses on an exact normalized topic. `select surprise`
+removes focus filters. `recommend` defaults to personalized ranking;
+`recommend random` selects the baseline instead. Each successful generation adds
+five entries to a run-local queue. Use the numbers displayed by `queue` for
+`choose NUMBER`; numbers shift as entries are consumed. Changing focus does not
+discard an earlier queue: use `release` to explicitly release unselected entries.
+Selection, comparisons, releasing entries and exiting create no feedback.
+
+Choosing an entry explicitly starts a simulated attempt at position zero and
+records `play_started`. Feedback is then recorded only when entered:
+
+| Command | Effect |
+| --- | --- |
+| `feedback complete` | Close the active attempt at its full duration. |
+| `feedback skip 10` (or `90`) | Close the active attempt at the entered percentage. |
+| `feedback like` / `feedback dislike` | Add preference feedback without closing playback. |
+| `feedback replay` | Record a replay request and explicitly start the same video as a distinct attempt at zero. |
+
+Complete explicitly sets the position to the video's duration; skip requires a
+finite percentage in `[0, 100]`. Like and dislike retain the last entered
+position (initially zero), without implying completion. The replay request records
+the old position and is followed by a fresh start at zero. A new `choose` also
+records a new start. Each CLI run has one session ID independent of its many starts. Current event schemas
+have no attempt ID or source field: start events delimit attempts under the
+existing builder, and experiment catalogs must have unambiguous video IDs across
+sources. Queues and exclusions still use `(source, video_id)` identities.
+
+### Attempt lifecycle (Milestone 3B.1)
+
+The runner tracks an active or closed attempt independently of preference scores.
+`current` retains the latest closed attempt solely to associate timely explicit
+feedback safely. The transition rules are:
+
+| State | Input | Result |
+| --- | --- | --- |
+| No attempt or closed attempt | `choose N` | Write a start for the chosen entry; become active. |
+| Active | `choose N` | Reject without changing the queue, state or event file. |
+| Active | Complete / Skip | Write the entered terminal event; become completed / skipped. |
+| Completed / Skipped / Replayed | Complete / Skip | Reject contradictory or repeated terminal events. |
+| Active or latest closed attempt | Like / Dislike | Write explicit feedback; leave playback state unchanged. |
+| Active or latest closed attempt | Replay | Write a request on the old attempt, then a fresh start for the same video; new attempt is active. |
+
+Replay closes an active old attempt as replayed; an already completed/skipped old
+attempt keeps its terminal state. Replay is an explicit repetition request, so
+it can restart the same video despite fresh-recommendation exclusions. It does
+not consume another queue entry and never writes an inferred skip or completion.
+The unchanged profile builder attaches the request to the old attempt and the
+fresh start to a new attempt. Its existing rule that explicit feedback overrides
+passive signals, or otherwise the latest passive signal wins, still applies.
+The new start alone contributes no positive preference evidence.
+
+After completion/skip, like/dislike applies to that closed attempt until another
+attempt starts. After a new choice or replay, feedback applies only to the new
+current attempt; this CLI cannot target an older attempt by ID. A like/dislike
+during playback leaves it active: explicitly complete or skip it before choosing
+another video. Changing focus, releasing queued entries and exiting do not
+silently terminate playback or fabricate a negative event. Restarting the CLI
+does not restore an active/closed feedback target from previous sessions.
+
+No event-schema change is needed for these serialized, latest-attempt-only
+operations. The existing missing-attempt-ID limitation still prevents arbitrary
+late feedback to older attempts, concurrent attempts and robust attribution of
+externally interleaved logs. Legacy JSONL histories remain readable; validation
+does not rewrite old contradictory sequences. Replay uses two append operations:
+if the fresh-start write fails after the request is saved, the old attempt stays
+closed and the error is surfaced. The log may then contain a request without a
+start; no new viewing is inferred. There is no multi-event transaction guarantee.
+
+### Comparison and repeat policy
+
+`compare` is a preview; it does not queue either result or write events. Both
+algorithms receive the same eligible candidate pool after focus filters and
+source-qualified exclusions, the same five-item size, and the same displayed
+seed. It prints identities, titles, topics, categories, score components where
+available, and a table of selection/order differences. Random inclusion
+probabilities and personalized ranking utilities are **not directly comparable**.
+
+The default exclusion window covers the last ten explicitly selected videos,
+all currently queued entries and the active attempt. `--recent-window N` configures
+the number of selected occurrences retained; zero disables the historical window,
+while queued/active entries remain excluded. Old selections expire as newer ones
+arrive, so this is not a permanent watched-content ban. The profile still uses
+full event history. If fewer than five candidates remain, generation fails
+explicitly and preserves the queue; it never broadens focus or repeats excluded
+videos. A five-video topic can exhaust after one queued batch; release the queue,
+broaden selection or explicitly restart/reset the experiment as appropriate.
+
+### Persistence and safe reset
+
+Default storage is `.moodstream-experiment/events.jsonl`, separate from normal
+user history and ignored by Git. Restarting loads that history and rebuilds the
+profile and recent selections; each run gets a new session. Queued entries and
+the active attempt are not persisted. Rankings are reproducible with the same
+catalog, loaded feedback, selection, queue/recent exclusions, seed and runtime.
+UUIDs and event timestamps are live metadata; they are not byte-for-byte
+deterministic. Decay, if used outside this runner's defaults, depends on timestamps.
+
+Use `--events PATH.jsonl` for another experiment file and `--catalog PATH` for a
+compatible catalog with durations. Existing custom histories require typing
+`USE` before loading/appending. The CLI refuses the normal root `events.jsonl`
+path. Keep custom paths and archives out of Git; the default experiment directory
+and `experiment-events*.jsonl` names are ignored.
+
+`reset` displays the exact path and requires typing **RESET** at a separate
+prompt. Cancellation changes nothing. Confirmation renames the history to a
+unique sibling `*.reset-<uuid>.jsonl` archive, clears in-memory events, queue,
+current selection attempt and recent exclusions, and returns the profile to
+neutral. The Moodchart filter remains selected. A new active history file is
+created only by the next explicitly recorded action. Archives are not loaded
+automatically. No history is silently deleted or overwritten. EOF, Ctrl+C and
+`exit` stop safely without adding terminal playback events.
+
+`experiment.py` contains business state and persistence orchestration;
+`experiment_cli.py` contains terminal parsing/display with injectable input/output.
+The scripted demo drives the real CLI in a subprocess with temporary history,
+checks the neutral-to-astronomy-positive/jazz-negative profile, and verifies a
+changed Surprise ranking and continued Education focus. It records six entered
+events: two starts, like/complete, and dislike/skip. Its commands are explicit
+synthetic actions, not evidence of statistically validated recommendation quality.
+This is a single-process local experiment: no concurrent-writer locking, real
+player, Next/Previous navigation, source ingestion or trained models are added.
